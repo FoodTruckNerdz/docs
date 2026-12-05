@@ -63,7 +63,7 @@ now show the Node.js 24 action majors the build uses (`actions/checkout@v7`,
 
 Mermaid host SVGs now rewrite inline `fill`/`stroke` `!important` paints to
 `var(--themed-svg-ftn-diagram-…)` so Valentus dark mode can recolor nodes after
-the Themed SVG runtime upgrade. Diagram builds pin local `@dev-centr/themed-svg`
+the Themed SVG runtime upgrade. Diagram builds pin local `@devcentr/themed-svg`
 0.2.2 for the transform.
 
 See xref:changelog-details/2026-09-10--host-diagram-css-vars.adoc[details].

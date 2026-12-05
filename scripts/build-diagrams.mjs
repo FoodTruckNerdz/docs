@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { prepareThemedMermaidSvgDualOutput } from '@dev-centr/mermaid-svg-css-vars'
+import { prepareThemedMermaidSvgDualOutput } from '@devcentr/mermaid-svg-css-vars'
 
 const check = process.argv.includes('--check')
 const migrate = process.argv.includes('--migrate')
