@@ -33,8 +33,6 @@ jobs:
       matrix:
         node-version: [24]
     runs-on: ubuntu-latest
-    env:
-      HAS_CI_READER: ${{ secrets.ANTORA_CI_READER_PRIVATE_KEY != '' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -67,10 +65,9 @@ jobs:
 
       # Short-lived read token from the org's Antora CI Reader GitHub App. Setup page and how-to:
       # https://docs.antora-supplemental.org/home/how-to/ci-reader-app/
-      # Skipped (and the PAT below is used) until the two org secrets exist.
+      # Always runs. If the app secrets or installation are missing, this step fails.
       - name: Mint a short-lived read token
         id: app-token
-        if: env.HAS_CI_READER == 'true'
         uses: actions/create-github-app-token@v3
         with:
           client-id: ${{ secrets.ANTORA_CI_READER_CLIENT_ID }}
@@ -87,10 +84,9 @@ jobs:
         env:
           # Antora requires git credentials in the GIT_CREDENTIALS environment variable.
           # For a private GitHub repository the URL is https://<username>:<password>@github.com
-          # and GitHub specifies "x-access-token" as the username. The password is the app
-          # installation token minted above; if that step was skipped, fall back to the
-          # personal access token in secrets.FTN_GITHUB_TOKEN (remove it once the app works).
-          GIT_CREDENTIALS: "https://x-access-token:${{ steps.app-token.outputs.token || secrets.FTN_GITHUB_TOKEN }}@github.com"
+          # and GitHub specifies "x-access-token" as the username. The password is the
+          # one-hour installation token that the Antora CI Reader app step minted above.
+          GIT_CREDENTIALS: "https://x-access-token:${{ steps.app-token.outputs.token }}@github.com"
         run: pnpm run build
 
       - name: Upload Pages artifact
