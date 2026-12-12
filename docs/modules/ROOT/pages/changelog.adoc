@@ -1,6 +1,12 @@
 = Changelog
 :description: Reader-facing history of FoodTruckNerdz documentation hub changes
 
+== 2026-12-12
+
+=== Facto v0.5 and Valentus 4
+
+* Moved the hub from the rolling Facto `v0.2` line and the Valentus `v2` bundle to the rolling Facto `v0.5` line (currently 0.5.14) and the rolling Valentus `v4` bundle (currently 4.3.10), and refreshed the lockfile. The hub's footer override now includes the Valentus 4 light/dark toggle slot.
+
 == 2026-10-23 -- Internal docs split out
 
 * The public hub no longer builds the infra and onboarding components. They are now on the members-only team docs site.

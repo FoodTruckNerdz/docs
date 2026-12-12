@@ -1,6 +1,6 @@
 {
   "devDependencies": {
-    "@antora-supplemental/facto-stack": "github:antora-supplemental/facto-stack#v0.2",
+    "@antora-supplemental/facto-stack": "github:antora-supplemental/facto-stack#v0.5",
     "@antora-supplemental/link-registry": "github:antora-supplemental/link-registry#v0.1.1",
     "@asciidoctor/core": "^3.0.4",
     "@devcentr/mermaid-svg-css-vars": "0.1.3",
