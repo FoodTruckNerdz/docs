@@ -5,6 +5,8 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+  repository_dispatch:
+    types: [docs-source-updated, extension-updated, link-cache-invalidate]
 
 permissions:
   contents: read
@@ -22,6 +24,10 @@ jobs:
     uses: antora-supplemental/link-registry/.github/workflows/check.yml@v0
 
   build:
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
     needs: links
     strategy:
       matrix:
@@ -47,6 +53,10 @@ jobs:
           cache: "pnpm"
           cache-dependency-path: "pnpm-lock.yaml"
 
+      - name: Refresh rolling extension pins
+        if: github.event_name == 'repository_dispatch' && github.event.action == 'extension-updated'
+        run: pnpm update @antora-supplemental/facto-stack --lockfile-only
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
@@ -69,6 +79,19 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: build/site
+
+      - name: Commit refreshed lockfile
+        if: github.event_name == 'repository_dispatch' && github.event.action == 'extension-updated'
+        run: |
+          if git diff --quiet -- pnpm-lock.yaml; then
+            echo "pnpm-lock.yaml unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pnpm-lock.yaml
+          git commit -m "chore: refresh rolling facto-stack pin (extension-updated)"
+          git pull --rebase origin main && git push origin HEAD:main || echo "::warning::lockfile commit not pushed"
 
   deploy:
     runs-on: ubuntu-latest
