@@ -33,6 +33,8 @@ jobs:
       matrix:
         node-version: [24]
     runs-on: ubuntu-latest
+    env:
+      HAS_CI_READER: ${{ secrets.ANTORA_CI_READER_PRIVATE_KEY != '' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -63,16 +65,32 @@ jobs:
       - name: Install Mermaid browser
         run: pnpm exec puppeteer browsers install chrome-headless-shell
 
+      # Short-lived read token from the org's Antora CI Reader GitHub App. Setup page and how-to:
+      # https://docs.antora-supplemental.org/home/how-to/ci-reader-app/
+      # Skipped (and the PAT below is used) until the two org secrets exist.
+      - name: Mint a short-lived read token
+        id: app-token
+        if: env.HAS_CI_READER == 'true'
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.ANTORA_CI_READER_CLIENT_ID }}
+          private-key: ${{ secrets.ANTORA_CI_READER_PRIVATE_KEY }}
+          owner: FoodTruckNerdz
+          repositories: |
+            food-truck-api
+            ftn-site
+            ftn-app
+            developer-portal
+          permission-contents: read
+
       - name: Build Antora site
         env:
-          # Antora requires git credentials to be stored in GIT_CREDENTIALS environment variable
-          # When Antora tries to access a private GitHub repository, it has to make a call to
-          # using the standard URL format:
-          #   https://<username>:<password>@github.com
-          # and GitHub specifies using "x-access-token" as the username. For the password,
-          # we use the Personal Access Token (PAT) saved into the repository's Secrets manager on
-          # GitHub. In this case, secrets.FTN_GITHUB_TOKEN
-          GIT_CREDENTIALS: "https://x-access-token:${{ secrets.FTN_GITHUB_TOKEN }}@github.com"
+          # Antora requires git credentials in the GIT_CREDENTIALS environment variable.
+          # For a private GitHub repository the URL is https://<username>:<password>@github.com
+          # and GitHub specifies "x-access-token" as the username. The password is the app
+          # installation token minted above; if that step was skipped, fall back to the
+          # personal access token in secrets.FTN_GITHUB_TOKEN (remove it once the app works).
+          GIT_CREDENTIALS: "https://x-access-token:${{ steps.app-token.outputs.token || secrets.FTN_GITHUB_TOKEN }}@github.com"
         run: pnpm run build
 
       - name: Upload Pages artifact
