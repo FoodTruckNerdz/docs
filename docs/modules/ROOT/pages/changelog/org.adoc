@@ -1,0 +1,22 @@
+= Org-wide Changelog
+:navtitle: Org-wide Changelog
+:changelog-scope: org
+:toclevels: 3
+:description: Reader-facing history of organization-wide FoodTruckNerdz documentation and repo milestones.
+:keywords: changelog, org-wide changelog, foodtrucknerdz
+:page-aliases: docs::changelog/org-wide.adoc
+
+This page is the org-wide changelog for FoodTruckNerdz. For Docs Site infrastructure changes see xref:changelog/site.adoc[Docs Site Changelog]; for the auto-aggregated combined view across all scopes see xref:../changelog.adoc[Combined Changelog].
+
+== 2026-12-18
+
+=== Four-scope changelog layout
+
+* Adopted `@antora-supplemental/changelog-aggregator` (`facto-stack` `v0.5.18`), splitting hub history into `changelog/org.adoc`, `changelog/site.adoc`, and `docs/satellites.yml`.
+
+== 2026-10-23
+
+=== Internal docs split out
+
+* The public hub no longer builds the infra and onboarding components. They are now on the members-only team docs site ({url-ftn-team-docs}[team.docs.foodtrucknerdz.com]).
+* Business resources moved to `docs-internal/` (team docs only).

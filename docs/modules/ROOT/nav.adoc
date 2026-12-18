@@ -1,5 +1,7 @@
 * xref:index.adoc[Home]
 * xref:changelog.adoc[Changelog]
+** xref:changelog/org.adoc[Org-wide Changelog]
+** xref:changelog/site.adoc[Docs Site Changelog]
 * link:{url-ftn-team-docs}[Team docs (members)]
 * xref:partners.adoc[Partners & Services]
 * xref:vscode-extensions.adoc[VS Code Extensions]

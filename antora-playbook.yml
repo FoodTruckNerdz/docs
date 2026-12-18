@@ -87,6 +87,8 @@ antora:
       unversionedComponentUrls:
         mode: selector
         short_circuit_single: false
+      changelogAggregator:
+        component: docs
       # Link every page to the members-only team site (top + footer) and generate /docs/related-docs/.
       relatedDocs:
         label: Related docs sites

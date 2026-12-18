@@ -1,0 +1,15 @@
+satellites:
+  - repo: FoodTruckNerdz/agent-rules
+    title: FoodTruckNerdz Agent Rules
+    url: https://github.com/FoodTruckNerdz/agent-rules
+    changelogUrl: https://github.com/FoodTruckNerdz/agent-rules/blob/main/CHANGELOG.adoc
+    section: Agent Rules
+    latestDate: "2026-11-20"
+    summary: Docs template pointer.
+  - repo: FoodTruckNerdz/.github
+    title: FoodTruckNerdz Org Profile
+    url: https://github.com/FoodTruckNerdz/.github
+    changelogUrl: https://github.com/FoodTruckNerdz/.github/blob/main/CHANGELOG.adoc
+    section: Org Config
+    latestDate: "2026-11-20"
+    summary: Docs template pointer.

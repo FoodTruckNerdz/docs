@@ -1,81 +1,14 @@
-= Changelog
-:description: Reader-facing history of FoodTruckNerdz documentation hub changes
+= Combined Changelog
+:navtitle: Changelog
+:changelog-scope: hub
+:description: Auto-aggregated changelog hub across FoodTruckNerdz Org-wide updates, Docs Site infrastructure, Project Components, and Satellite Repositories.
+:keywords: changelog, combined changelog, org-wide changelog, docs site changelog, foodtrucknerdz
 
-== 2026-12-12
+FoodTruckNerdz separates changes into four clear scopes and combines them below at build time (also emitted as `/changelog-feed.json`):
 
-=== Facto v0.5 and Valentus 4
+* **xref:changelog/org.adoc[Org-wide Changelog]** — organization-wide updates, site boundaries, and cross-project milestones.
+* **xref:changelog/site.adoc[Docs Site Changelog]** — changes to `docs.foodtrucknerdz.com`, Facto stack extensions, Valentus UI bundle, and diagram pipelines.
+* **Project Components** — per-project `changelog.adoc` pages authored inside Antora-wired repositories (`food-truck-api`, `mobile-apps`).
+* **Satellite Repositories** — standalone public repositories without their own Antora component, cross-linked in `docs/satellites.yml`.
 
-* Moved the hub from the rolling Facto `v0.2` line and the Valentus `v2` bundle to the rolling Facto `v0.5` line (currently 0.5.14) and the rolling Valentus `v4` bundle (currently 4.3.10), and refreshed the lockfile. The hub's footer override now includes the Valentus 4 light/dark toggle slot.
-
-== 2026-10-23 -- Internal docs split out
-
-* The public hub no longer builds the infra and onboarding components. They are now on the members-only team docs site.
-* Business resources moved to `docs-internal/` (team docs only).
-
-== 2026-10-20 -- Search dock layout
-
-* Pin `@antora-supplemental/facto-stack` **v0.2.40** (search bar stays on screen above the footer).
-
-== 2026-10-20 -- pnpm antora follows the lockfile
-
-* `pnpm antora` installs when the lockfile is newer than node_modules (git tag bumps). It does not move the facto-stack pin by itself; pull the repo first.
-
-== 2026-10-20 -- Desktop disk-search dialog
-
-* Pin `@antora-supplemental/facto-stack` **v0.2.39** (Windows disk search uses a dialog instead of the Y/n banner).
-
-== 2026-10-19 -- Local content banner wrap
-
-* Pin `@antora-supplemental/facto-stack` **v0.2.38** (disk-search banner wraps inside the frame).
-
-== 2026-10-19 -- Local content banner
-
-* Pin `@antora-supplemental/facto-stack` **v0.2.37** (disk-search banner prints once, as ASCII, on Windows).
-
-== 2026-10-19 -- Opaque search chrome
-
-* Pin `@antora-supplemental/facto-stack` **v0.2.36**.
-
-== 2026-10-19 -- Facto compose pack + local content
-
-* Single `@antora-supplemental/facto-stack` **v0.2.34** require (hub profile, lean `omit` list). Removed `antora-playbook-local.example.yml` and `build:local`; local clones via pack-registered `antora-local-content-sources`. Hub `.antora-source-id`.
-
-== 2026-10-09 -- Facto stack supplies shared Antora extensions
-
-Lunr, page-edit, build-stack, unversioned component URLs, official npm `asciidoctor-emoji`, and interim `@antora-supplemental/asciidoctor-emoji-literals` (pasted Unicode emoji → Twemoji) now come in with `@antora-supplemental/facto-stack` instead of separate package pins. This site keeps `short_circuit_single: false`, so a component with one numbered version still shows a version chooser.
-
-== 2026-10-06 -- Wide tables scroll inside the article
-
-Variable-reference tables and other wide AsciiDoc tables stay in the middle column.
-The page wraps each table and scrolls it sideways, so the contents list on the right is no longer covered.
-
-== 2026-10-06 -- Diagram toolchain on Mermaid CLI 12 and Node.js 24
-
-The seven documentation diagrams are rebuilt with `@mermaid-js/mermaid-cli` 12
-(Puppeteer 25) on Node.js 24. The build pins Mermaid 12 to the previous dagre
-layout, classic look, and 200px label wrapping, so the diagrams keep their
-existing appearance in light and dark mode.
-
-The GitHub Actions guides, action reference, and complete-workflow diagram
-now show the Node.js 24 action majors the build uses (`actions/checkout@v7`,
-`actions/setup-node@v7`, `actions/configure-pages@v6`, `pnpm/action-setup@v6`,
-`actions/upload-pages-artifact@v5`, `actions/deploy-pages@v5`).
-
-== 2026-09-10 -- Publish robots.txt with sitemap
-
-* Antora `site.robots` now emits `/robots.txt` with an absolute `Sitemap:` line for the production host.
-
-== 2026-09-10 -- Host diagram fills follow dark mode
-
-Mermaid host SVGs now rewrite inline `fill`/`stroke` `!important` paints to
-`var(--themed-svg-ftn-diagram-…)` so Valentus dark mode can recolor nodes after
-the Themed SVG runtime upgrade. Diagram builds pin local `@devcentr/themed-svg`
-0.2.2 for the transform.
-
-See xref:changelog-details/2026-09-10--host-diagram-css-vars.adoc[details].
-
-== 2026-09-08 -- Adaptive documentation diagrams
-
-Seven build and troubleshooting diagrams now ship as editable Mermaid source, portable light/dark SVGs, and host-themed SVGs. The Antora hub progressively applies the current Valentus theme while retaining the adaptive image fallback.
-
-See xref:changelog-details/2026-09-08--adaptive-documentation-diagrams.adoc[details].
+// changelog-aggregator:insert
